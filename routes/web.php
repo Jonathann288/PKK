@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\AtributMarsController;
 use App\Http\Controllers\Admin\BeritaController;
 use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\HeroController;
+use App\Http\Controllers\Admin\kataSambutanController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\KontakController;
 use App\Http\Controllers\Admin\PemimpinPKKController;
@@ -44,9 +46,8 @@ use App\Http\Controllers\HomeController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', function () {
-    return view('umum.index');
-})->name('umum.index');
+Route::get('/', [HomeController::class, 'home'])->name('umum.index');
+
 
 //tentang pkk
 Route::get('/tentangPKK', [HomeController::class, 'tentang'])->name('tentangPKK');
@@ -102,7 +103,7 @@ Route::get('/unduh', [DownloadPublicController::class, 'index'])->name('download
 
 //kontak
 Route::get('/kontak', [KontakPublicController::class, 'index'])->name('kontak');
-    Route::post('/kontak', [KontakPublicController::class, 'store'])->name('kontak.store');
+Route::post('/kontak', [KontakPublicController::class, 'store'])->name('kontak.store');
 
 // LOGIN
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -110,6 +111,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 // LOGOUT
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/kata-sambutan', [HomeController::class, 'detailSambutan'])
+    ->name('sambutan.detail');
 
 // ADMIN
 Route::middleware(['admin.auth'])->prefix('admin')->group(function () {
@@ -247,4 +251,14 @@ Route::middleware(['admin.auth'])->prefix('admin')->group(function () {
     Route::get('/kontak', [KontakController::class, 'index'])->name('admin.kontak');
     Route::post('/kontak', [KontakController::class, 'store'])->name('admin.kontak.store');
     Route::delete('/kontak/{id}', [KontakController::class, 'destroy'])->name('admin.kontak.destroy');
+
+    //hero section
+    Route::get('/hero', [HeroController::class, 'index'])->name('admin.hero');
+    Route::post('/hero', [HeroController::class, 'store'])->name('admin.hero.store');
+    Route::put('/hero', [HeroController::class, 'update'])->name('admin.hero.update');
+
+    //kata sambutan
+    Route::get('/sambutan', [kataSambutanController::class, 'index'])->name('admin.sambutan');
+    Route::post('/sambutan', [kataSambutanController::class, 'store'])->name('admin.sambutan.store');
+    Route::put('/sambutan', [KataSambutanController::class, 'update'])->name('admin.sambutan.update');
 });

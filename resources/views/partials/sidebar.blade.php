@@ -311,8 +311,10 @@
                         <span class="menu-arrow" id="home-arrow">▸</span>
                     </button>
                     <div class="submenu" id="home">
-                        <a href="">Hero</a>
-                        <a href="">Kata Sambutan</a>
+                        <a href="{{ route('admin.hero') }}"
+                            class="{{ request()->routeIs('admin.hero') ? 'active' : '' }}">Hero</a>
+                        <a href="{{ route('admin.sambutan') }}"
+                            class="{{ request()->routeIs('admin.sambutan') ? 'active' : '' }}">Kata Sambutan</a>
                     </div>
                 </div>
 
@@ -437,7 +439,8 @@
                         <span class="menu-arrow" id="sekretariat-arrow">▸</span>
                     </button>
                     <div class="submenu" id="sekretariat">
-                        <a href="{{ route('admin.sekretariat') }}" class="{{ request()->routeIs('admin.sekretariat') ? 'active' : '' }}">Sekretariat</a>
+                        <a href="{{ route('admin.sekretariat') }}"
+                            class="{{ request()->routeIs('admin.sekretariat') ? 'active' : '' }}">Sekretariat</a>
                         <a href="{{ route('admin.poksus') }}">POKSUS</a>
                     </div>
                 </div>
@@ -456,7 +459,8 @@
                 </div>
 
                 <div class="menu-item">
-                    <a href="{{ route('admin.download') }}" class="{{ request()->routeIs('admin.download') ? 'active' : '' }}">
+                    <a href="{{ route('admin.download') }}"
+                        class="{{ request()->routeIs('admin.download') ? 'active' : '' }}">
                         <span class="menu-icon"><i class="fa-solid fa-download"></i></span>
                         Unduh
                     </a>

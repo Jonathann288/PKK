@@ -77,7 +77,7 @@
             flex: 1;
             background:
                 linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)),
-                url('images/heroPKK.png') center/cover no-repeat;
+                url('images/sampul.jpg') center/cover no-repeat;
             border-radius: 100px 0 100px 0;
             position: relative;
             display: flex;
