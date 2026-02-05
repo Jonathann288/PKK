@@ -4,17 +4,18 @@ namespace App\Http\Controllers;
 use App\Models\Berita;
 use App\Models\Hero;
 use App\Models\KataSambutan;
-use App\Models\sejarah;
-use App\Models\tentang;
-use App\Models\VisiMisi;
+use App\Models\Sejarah;
+use App\Models\Tentang;
+use App\Models\visimisi;
 use Illuminate\Http\Request;
+
 
 class HomeController extends Controller
 {
 
     public function visiMisi()
     {
-        $visimisi = VisiMisi::first(); // karena hanya 1 data
+        $visimisi = visimisi::first(); // karena hanya 1 data
 
         return view('umum.visi-misi', compact('visimisi'));
     }

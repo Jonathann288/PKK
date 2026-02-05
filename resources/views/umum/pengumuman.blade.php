@@ -1,6 +1,44 @@
 @extends('layouts.umum')
 @section('title', 'Pengumuman')
 
+<style>
+    /* From Uiverse.io by Voxybuns */
+    button {
+        /* Variables */
+        --button_radius: 0.75em;
+        --button_color: #e8e8e8;
+        --button_outline_color: #000000;
+        font-size: 17px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        border-radius: var(--button_radius);
+        background: var(--button_outline_color);
+    }
+
+    .button_top {
+        display: block;
+        box-sizing: border-box;
+        border: 2px solid var(--button_outline_color);
+        border-radius: var(--button_radius);
+        padding: 0.75em 1.5em;
+        background: var(--button_color);
+        color: var(--button_outline_color);
+        transform: translateY(-0.2em);
+        transition: transform 0.1s ease;
+    }
+
+    button:hover .button_top {
+        /* Pull the button upwards when hovered */
+        transform: translateY(-0.33em);
+    }
+
+    button:active .button_top {
+        /* Push the button downwards when pressed */
+        transform: translateY(0);
+    }
+</style>
+
 @section('content')
 
     {{-- ================= HERO SECTION ================= --}}
@@ -42,8 +80,9 @@
         {{-- PENGUMUMAN GRID --}}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse ($pengumuman as $item)
-                    <article class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 
-                                              overflow-hidden border border-gray-200 transform hover:-translate-y-1">
+                    <article
+                        class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 
+                                                                      overflow-hidden border border-gray-200 transform hover:-translate-y-1">
 
                         {{-- PRIORITY HEADER --}}
                         <div class="relative h-100px overflow-hidden">
@@ -52,18 +91,19 @@
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                     alt="{{ $item->judul }}">
                             @else
-                                <div class="w-full h-[90px] flex items-center justify-center 
-                                                              @if($item->prioritas == 'urgent') bg-red-500
-                                                              @elseif($item->prioritas == 'penting') bg-orange-400
-                                                              @else bg-gradient-to-br from-blue-500 to-blue-600 @endif">
+                                <div
+                                    class="w-full h-[90px] flex items-center justify-center 
+                                                                                              @if($item->prioritas == 'urgent') bg-red-500
+                                                                                              @elseif($item->prioritas == 'penting') bg-orange-400
+                                                                                              @else bg-gradient-to-br from-blue-500 to-blue-600 @endif">
                                 </div>
                             @endif
 
                             <div class="absolute top-4 left-4">
                                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold 
-                                                       @if($item->prioritas == 'urgent') bg-red-600 text-white
-                                                       @elseif($item->prioritas == 'penting') bg-yellow-500 text-gray-900
-                                                       @else bg-blue-600 text-white @endif">
+                                                                               @if($item->prioritas == 'urgent') bg-red-600 text-white
+                                                                               @elseif($item->prioritas == 'penting') bg-yellow-500 text-gray-900
+                                                                               @else bg-blue-600 text-white @endif">
                                     <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
                                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z"
@@ -123,7 +163,7 @@
                     'prioritas' => $item->prioritas,
                     'id' => $item->id
                 ]) }}" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800
-                      transition-colors group-hover:translate-x-1 duration-300">
+                                              transition-colors group-hover:translate-x-1 duration-300">
                                     Baca Selengkapnya
                                     <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
@@ -151,14 +191,11 @@
                             <p class="text-gray-500 mb-6">
                                 Saat ini belum ada pengumuman yang tersedia. Silakan kembali lagi nanti.
                             </p>
-                            <a href="{{ route('umum.index') }}" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg 
-                                                  hover:bg-blue-700 transition-colors">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                                </svg>
-                                Kembali ke Beranda
-                            </a>
+                            <!-- From Uiverse.io by Voxybuns -->
+                            <button onclick="window.location='{{ route('umum.index') }}'">
+                                <span class="button_top"> Kembali Ke Beranda </span>
+                            </button>
+
                         </div>
                     </div>
                 </div>

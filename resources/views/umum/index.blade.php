@@ -46,11 +46,13 @@
 {{-- HERO --}}
 @section('hero')
     <section id="hero" class="relative overflow-hidden min-h-screen bg-center bg-no-repeat bg-fixed" style="
-                                                padding-top: 0;
-                                                background-image: url('{{ asset('images/heroPKK2.jpg') }}');
-                                                background-size: cover;
-                                                background-position: center;
-                                            ">
+            padding-top: 0;
+            background-image: url('{{ ($hero && $hero->image)
+        ? asset('storage/' . $hero->image)
+        : asset('images/heroPKK2.jpg') }}');
+            background-size: cover;
+            background-position: center;
+        ">
 
         {{-- Overlay --}}
         <div class="absolute inset-0 bg-gray-800/60"></div>
@@ -64,7 +66,7 @@
             <div class="text-center text-white max-w-4xl">
 
                 <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 scroll-animate">
-                    {!! $hero->title !!}
+                    {!! $hero->title ?? ''!!}
                 </h1>
 
                 <p class="text-base md:text-lg text-gray-200 leading-relaxed scroll-animate">
@@ -95,7 +97,7 @@
     <section id="sambutan" class="relative z-10 -mt-20 pb-16">
 
         {{-- Background --}}
-        <div class="absolute inset-0 -z-10">
+       <div class="absolute inset-0 -z-10 bg-white/70 backdrop-blur-sm">
             <img src="{{ asset('images/heroPKK.png') }}" class="w-full h-full object-cover">
         </div>
         <div class="absolute inset-0 bg-white/80 -z-10 backdrop-blur-sm"></div>
@@ -110,15 +112,17 @@
                     data-animate>
 
                     <div class="w-full md:w-[80%] lg:w-[60%] text-center md:text-left">
-                        <img src="{{ asset('storage/' . $sambutan->foto) }}" alt="{{ $sambutan->nama }}"
+                        <img src="{{ $sambutan && $sambutan->foto
+        ? asset('storage/' . $sambutan->foto)
+        : asset('img/default-user.png') }}" alt="{{ $sambutan->nama ?? 'Sambutan' }}"
                             class="w-full h-auto object-contain rounded-md">
 
                         <div class="mt-4">
                             <p class="text-md font-bold text-gray-900">
-                                {{ $sambutan->nama }}
+                                {{ $sambutan->nama ?? '' }}
                             </p>
                             <p class="text-gray-700 italic">
-                                {{ $sambutan->gelar }}
+                                {{ $sambutan->gelar ?? ''}}
                             </p>
                         </div>
                     </div>
@@ -131,7 +135,7 @@
                         <span class="block w-20 h-1 bg-[#36a9dd] mt-2 rounded"></span>
                     </h2>
                     <div class="text-lg leading-relaxed text-gray-700 mb-4 max-w-xl ckeditor-content">
-                        {{ \Illuminate\Support\Str::limit(strip_tags($sambutan->isi), 280, '...') }}
+                        {{ \Illuminate\Support\Str::limit(strip_tags($sambutan->isi ?? ''), 280, '...') }}
                     </div>
                     <a href="{{ route('sambutan.detail') }}"
                         class="inline-flex items-center gap-2 text-[#36a9dd] hover:text-blue-600 font-semibold transition">
@@ -168,12 +172,12 @@
 
             {{-- POKJA I --}}
             <a href="{{ route('pokja1') }}" class="block bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-md
-                              hover:shadow-xl hover:-translate-y-1 transition
-                              text-center cursor-pointer group">
+                                          hover:shadow-xl hover:-translate-y-1 transition
+                                          text-center cursor-pointer group">
 
                 <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full
-                                    bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
-                                    group-hover:scale-105 transition">
+                                                bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
+                                                group-hover:scale-105 transition">
                     I
                 </div>
 
@@ -188,12 +192,12 @@
 
             {{-- POKJA II --}}
             <a href="{{ route('pokja2') }}" class="block bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-md
-                              hover:shadow-xl hover:-translate-y-1 transition
-                              text-center cursor-pointer group">
+                                          hover:shadow-xl hover:-translate-y-1 transition
+                                          text-center cursor-pointer group">
 
                 <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full
-                                    bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
-                                    group-hover:scale-105 transition">
+                                                bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
+                                                group-hover:scale-105 transition">
                     II
                 </div>
 
@@ -208,12 +212,12 @@
 
             {{-- POKJA III --}}
             <a href="{{ route('pokja3') }}" class="block bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-md
-                              hover:shadow-xl hover:-translate-y-1 transition
-                              text-center cursor-pointer group">
+                                          hover:shadow-xl hover:-translate-y-1 transition
+                                          text-center cursor-pointer group">
 
                 <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full
-                                    bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
-                                    group-hover:scale-105 transition">
+                                                bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
+                                                group-hover:scale-105 transition">
                     III
                 </div>
 
@@ -228,12 +232,12 @@
 
             {{-- POKJA IV --}}
             <a href="{{ route('pokja4') }}" class="block bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-md
-                              hover:shadow-xl hover:-translate-y-1 transition
-                              text-center cursor-pointer group">
+                                          hover:shadow-xl hover:-translate-y-1 transition
+                                          text-center cursor-pointer group">
 
                 <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full
-                                    bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
-                                    group-hover:scale-105 transition">
+                                                bg-[#36a9dd]/20 text-[#36a9dd] text-2xl font-bold
+                                                group-hover:scale-105 transition">
                     IV
                 </div>
 
@@ -268,10 +272,11 @@
                         <div class="min-w-full flex gap-6 scroll-snap-align-start">
 
                             @foreach($chunk as $item)
-                                <a href="{{ route('berita.show', $item->id) }}" class="min-w-full sm:min-w-[48%] lg:min-w-[18%]
-                                                                          bg-white/90 backdrop-blur-md rounded-sm
-                                                                          overflow-hidden shadow-md hover:shadow-xl
-                                                                          transition block">
+                                <a href="{{ route('berita.show', $item->id) }}"
+                                    class="min-w-full sm:min-w-[48%] lg:min-w-[18%]
+                                                                                                                          bg-white/90 backdrop-blur-md rounded-sm
+                                                                                                                          overflow-hidden shadow-md hover:shadow-xl
+                                                                                                                          transition block">
 
                                     {{-- THUMBNAIL --}}
                                     <img src="{{ asset('storage/' . $item->gambar) }}" class="w-full h-40 object-cover">

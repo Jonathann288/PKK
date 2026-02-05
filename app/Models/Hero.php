@@ -14,5 +14,6 @@ class Hero extends Model
     protected $fillable = [
         'title',
         'subTitle',
+        'image',
     ];
 }
